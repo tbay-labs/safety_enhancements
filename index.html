@@ -9,6 +9,15 @@
 
 <!-- ===== Google Analytics 4 (Tbay) ===== -->
 <script>
+  // iOS detection runs first so the top spacing is right before the page paints.
+  // ?platform=ios forces it (testing, or if the app adds it to the link); ?safetop=NN overrides the top gap in px.
+  (function(){
+    var ua = navigator.userAgent || '', q = location.search, d = document.documentElement;
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || /[?&]platform=ios\b/i.test(q)) d.classList.add('ios');
+    var m = q.match(/[?&]safetop=(\d{1,3})\b/); if (m) d.style.setProperty('--safe-min', m[1] + 'px');
+  })();
+</script>
+<script>
   var GA_ID = 'G-093KB6Z37V';
   var CAMPAIGN_PAGE = 'tbay_mfa_guide';
   window.dataLayer = window.dataLayer || [];
@@ -214,6 +223,26 @@ section.tint .k{background:#fff}
 .safe{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--body);background:var(--mint);border-radius:12px;padding:12px 14px}
 .safe svg{flex:none;width:18px;height:18px;margin-top:2px}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 40px}
+/* ---------- iOS safe area (Dynamic Island / notch) ----------
+   env(safe-area-inset-top) gives the exact height when the WebView reports it.
+   Some in-app WebViews report 0, so iOS gets a minimum of 59px (iPhone 14 Pro–16 status bar height). */
+:root{--safe-min:59px}
+.ios{--st:max(env(safe-area-inset-top,0px),var(--safe-min))}
+.ios .hero{padding-top:calc(var(--st) + 14px)}
+.ios body:before{content:"";position:fixed;left:0;right:0;top:0;height:var(--st);background:var(--navy);z-index:35}
+.ios .nav{top:var(--st)}
+.ios section{scroll-margin-top:calc(var(--st) + 62px)}
+.ios .alert{scroll-margin-top:calc(var(--st) + 70px)}
+.ios .top{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+
+/* ---------- iOS back / close button ---------- */
+.back{position:fixed;left:12px;top:calc(var(--st,0px) + 7px);z-index:40;width:38px;height:38px;border-radius:50%;border:0;background:var(--navy);color:var(--teal);border:1.5px solid rgba(0,204,204,.55);display:none;place-items:center;box-shadow:0 4px 12px rgba(0,49,82,.28);-webkit-tap-highlight-color:transparent}
+.back:active{transform:scale(.94)}
+.has-back .back{display:grid}
+.has-back .hero{padding-top:calc(var(--st,0px) + 58px)}
+.has-back .nav .wrap{padding-left:58px;gap:4px}
+.has-back .nav a{font-size:11.5px}
+@media (max-width:370px){ .has-back .nav a[data-nav="why"]{display:none} .has-back .nav .wrap{grid-template-columns:repeat(4,1fr)} }
 .top{position:fixed;right:14px;bottom:18px;z-index:30;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--teal);border:0;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,49,82,.3);opacity:0;pointer-events:none;transition:opacity .25s}
 .top.show{opacity:1;pointer-events:auto}
 @media (max-width:350px){
@@ -607,6 +636,9 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 40px}
 </main>
 
 <footer>Tbay · Account security</footer>
+<button class="back" id="backBtn" aria-label="Back to app">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</button>
 <button class="top" id="toTop" aria-label="Back to top">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
@@ -637,6 +669,50 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 40px}
       }
     });
   });
+
+  /* ===== iOS back button: closes the in-app browser =====
+     A web page cannot close the app's WebView by itself. The app must expose ONE of these:
+       A) iOS native (WKWebView): a script message handler named CLOSE_CONFIG.handler
+          -> page calls window.webkit.messageHandlers.<handler>.postMessage({action:'close'})
+       B) Flutter webview: a JavaScriptChannel named CLOSE_CONFIG.handler -> window.<handler>.postMessage('close')
+       C) React Native WebView: window.ReactNativeWebView.postMessage('{"action":"close"}')
+       D) A custom URL the app intercepts and treats as "close" (CLOSE_CONFIG.closeUrl, e.g. 'tbay://close')
+     Fill in the names the app team gives you. The button only shows on iOS when a way to close exists. */
+  var CLOSE_CONFIG = {
+    handler: 'close',          // the app's WKScriptMessageHandler name (window.webkit.messageHandlers.close)
+    closeUrl: ''               // e.g. 'tbay://close' — leave empty if the app uses a handler instead
+  };
+  var ua = navigator.userAgent || '';
+  var isIOS = document.documentElement.classList.contains('ios');
+  var forceBack = /[?&]showback=1\b/.test(location.search);  // testing only
+
+  function closeMethod(){
+    var h = CLOSE_CONFIG.handler;
+    if (h && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[h]) return 'ios_handler';
+    if (h && window[h] && typeof window[h].postMessage === 'function') return 'flutter_channel';
+    if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) return 'react_native';
+    if (CLOSE_CONFIG.closeUrl) return 'close_url';
+    if (history.length > 1) return 'history_back';
+    return null;
+  }
+  function closeWebView(){
+    var m = closeMethod();
+    track('back_tap', { close_method: m || 'none' });
+    setTimeout(function(){             // small delay so the GA event can be sent before the page closes
+      try{
+        if (m === 'ios_handler')     window.webkit.messageHandlers[CLOSE_CONFIG.handler].postMessage({});
+        else if (m === 'flutter_channel') window[CLOSE_CONFIG.handler].postMessage('close');
+        else if (m === 'react_native')    window.ReactNativeWebView.postMessage(JSON.stringify({ action: 'close' }));
+        else if (m === 'close_url')       location.href = CLOSE_CONFIG.closeUrl;
+        else if (m === 'history_back')    history.back();
+        else                              window.close();
+      }catch(e){ try{ window.close(); }catch(_){} }
+    }, 150);
+  }
+  if ((isIOS && closeMethod()) || forceBack){
+    document.documentElement.classList.add('has-back');
+    document.getElementById('backBtn').addEventListener('click', closeWebView);
+  }
 
   // Back to top
   var topBtn = document.getElementById('toTop');

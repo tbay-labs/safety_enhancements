@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tbay – A new lock on your withdrawals</title>
+<meta name="description" content="How Tbay's MFA and email code protect your withdrawals: why we added it, how to set it up, withdraw and reset.">
+<meta name="theme-color" content="#003152">
+
+<!-- ===== Google Analytics 4 (Tbay) ===== -->
+<script>
+  var GA_ID = 'G-093KB6Z37V';
+  var CAMPAIGN_PAGE = 'tbay_mfa_guide';
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  (function(){
+    if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    var debug = /[?&]debug=1/.test(location.search);
+    gtag('js', new Date());
+    gtag('set', { campaign_page: CAMPAIGN_PAGE });
+    gtag('config', GA_ID, debug ? { debug_mode: true } : {});
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#003152; --navy-2:#0b4268; --teal:#00CCCC; --teal-ink:#007f86;
+  --mint:#EEF8F8; --mint-2:#DDF2F2; --line:#D6ECEC;
+  --ink:#0d2a3d; --body:#4a5d6b; --muted:#7a8b97;
+  --warn-bg:#FFF6E3; --warn-line:#F2D9A2; --warn-ink:#6b4a00;
+  --ok:#22b35e; --err:#e5484d;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff;color:var(--ink);line-height:1.55;font-size:15px;overflow-x:hidden}
+b,strong{font-weight:600;color:var(--ink)}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px}
+section{padding:36px 0 40px;scroll-margin-top:62px}
+section.tint{background:var(--mint)}
+.eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--mint-2);color:var(--teal-ink)}
+section.tint .eyebrow{background:var(--navy);color:var(--teal)}
+h2{font-size:24px;line-height:1.25;font-weight:700;color:var(--navy);margin:12px 0 10px;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:600;color:var(--navy);margin:24px 0 10px}
+p.lead{color:var(--body)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--navy);color:#fff;padding:30px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(0,204,204,.18),transparent 70%)}
+.hero .tag{display:inline-block;border:1.5px solid var(--teal);color:var(--teal);font-size:11px;font-weight:600;letter-spacing:.12em;padding:5px 13px;border-radius:999px}
+.hero h1{font-size:30px;line-height:1.15;font-weight:700;margin:14px 0 12px;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{color:#cfe0ea;font-size:14.5px}
+.illus{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:24px 0 22px}
+.illus .chips{display:flex;flex-direction:column;gap:14px;flex:1;min-width:0}
+.illus .pill{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px;letter-spacing:.18em;white-space:nowrap}
+.illus .pill i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;letter-spacing:0;font-weight:700}
+.illus .p1{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.illus .p1 i{background:var(--teal);color:var(--navy)}
+.illus .p1 span{color:#fff;font-size:12px;letter-spacing:.3em}
+.illus .p2{background:#fff;color:var(--navy)}
+.illus .p2 i{background:var(--navy);color:var(--teal)}
+.illus .lab{display:block;font-size:10px;letter-spacing:.06em;font-weight:500;text-transform:uppercase;opacity:.7;margin-bottom:-2px}
+.illus .p2 .lab{color:var(--muted);opacity:1}
+.illus .dash{flex:none;width:26px;height:70px}
+.illus .shield{flex:none;width:96px;height:112px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14.5px;border-radius:999px;padding:12px 18px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:46px;-webkit-tap-highlight-color:transparent}
+.btn-primary{background:var(--teal);color:var(--navy)}
+.btn-primary .arr{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--teal);display:grid;place-items:center;font-size:14px}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn:active{transform:scale(.98)}
+
+/* ---------- sticky nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding-top:9px;padding-bottom:9px}
+.nav a{display:block;text-align:center;text-decoration:none;font-size:12px;font-weight:600;color:var(--navy);background:var(--mint);border-radius:999px;padding:8px 2px;white-space:nowrap;transition:background .2s,color .2s}
+.nav a.on{background:var(--navy);color:var(--teal)}
+
+/* ---------- why ---------- */
+.two{display:grid;gap:10px;margin-top:20px}
+.factor{display:flex;gap:12px;background:var(--mint);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:13px}
+.factor b{display:block;color:var(--navy);margin-bottom:2px}
+.factor p{color:var(--body);font-size:14px}
+.plus{text-align:center;color:var(--teal-ink);font-weight:700;font-size:13px;margin:-4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--navy);color:#fff;font-size:13px;font-weight:500;padding:7px 13px;border-radius:999px;display:inline-flex;gap:7px;align-items:center}
+.tags svg{width:14px;height:14px;stroke:var(--teal)}
+.choose{display:grid;gap:10px}
+.opt{border:1px solid var(--line);border-radius:var(--r);padding:15px 16px}
+.opt.rec{border:2px solid var(--teal);background:linear-gradient(180deg,#f3fdfd,#fff)}
+.opt b{font-size:15.5px;color:var(--navy)}
+.badge{display:inline-block;margin-left:8px;vertical-align:2px;background:var(--teal);color:var(--navy);font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:999px}
+.opt p{color:var(--body);font-size:14px;margin-top:6px}
+.opt ul{list-style:none;margin-top:8px;display:grid;gap:4px}
+.opt li{font-size:13px;color:var(--body);padding-left:20px;position:relative}
+.opt li:before{content:"";position:absolute;left:2px;top:7px;width:10px;height:6px;border-left:2px solid var(--teal-ink);border-bottom:2px solid var(--teal-ink);transform:rotate(-45deg)}
+.note-sm{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* ---------- steps ---------- */
+.prep{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.prep span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:500;color:var(--navy);display:inline-flex;align-items:center;gap:7px}
+.prep span:before{content:"";width:16px;height:16px;border-radius:4px;border:2px solid var(--teal-ink);flex:none}
+.steps{list-style:none;margin-top:22px;position:relative}
+.step{position:relative;padding-left:44px;padding-bottom:26px}
+.step:last-child{padding-bottom:0}
+.step:before{content:"";position:absolute;left:15px;top:34px;bottom:4px;width:2px;background:var(--line)}
+.step:last-child:before{display:none}
+.step .num{position:absolute;left:0;top:0}
+.step h4{font-size:16px;font-weight:600;color:var(--navy);line-height:1.35;padding-top:4px}
+.step p{color:var(--body);font-size:14.5px;margin-top:4px}
+.k{font-weight:600;color:var(--navy);background:var(--mint-2);border-radius:6px;padding:0 6px;white-space:nowrap}
+section.tint .k{background:#fff}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--navy)}
+.path span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.path i{font-style:normal;color:var(--teal-ink)}
+.shots{display:flex;gap:10px;margin-top:14px}
+.callout{display:flex;gap:10px;border-radius:14px;padding:14px;margin-top:14px;font-size:14px;color:var(--body);background:#fff;border:1px solid var(--line)}
+.callout svg{flex:none;width:20px;height:20px;margin-top:1px}
+.callout.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+.callout.warn b{color:#4d3500}
+.callout.warn ul{margin:6px 0 0 16px;display:grid;gap:4px}
+
+/* ---------- phone mockups ---------- */
+.phone{flex:1 1 0;max-width:210px;min-width:0;background:#fff;border:1px solid #dfe7ec;border-radius:18px;box-shadow:0 6px 18px rgba(0,49,82,.10);overflow:hidden;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:9.5px;color:#222;position:relative;display:flex;flex-direction:column}
+.shots.single .phone{flex:0 1 210px}
+.ph-top{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;font-weight:600;font-size:10.5px}
+.ph-top s{text-decoration:none;color:#555;font-size:12px}
+.ph-body{padding:4px 10px 10px;flex:1;display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px solid #f0f2f4;font-size:9px}
+.row em{font-style:normal;color:#999;font-size:8.5px}
+.row.hl{border:1.5px solid var(--teal);border-radius:6px}
+.toggle{width:18px;height:10px;border-radius:6px;background:#dcdcdc}
+.status{text-align:center;padding:6px 0 8px}
+.status .ic{width:26px;height:26px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.status small{display:block;color:#999;font-size:7.5px}
+.status b{font-size:10px;color:#222}
+.info{background:#eefafa;border-radius:6px;padding:6px;color:#3aa8a8;font-size:7.5px;line-height:1.4}
+.info b{color:#2a9a9a;font-size:8px;display:block}
+.pbtn{margin-top:auto;background:#5ec9c9;color:#fff;text-align:center;border-radius:6px;padding:7px;font-weight:600;font-size:9px}
+.pbtn.out{background:#fff;color:#4fbcbc;border:1px solid #7fd3d3}
+.pbtn.ring{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--teal)}
+.boxes{display:flex;gap:4px;margin:6px 0}
+.boxes span{flex:1;aspect-ratio:1/1.1;border:1px solid #ddd;border-radius:4px;display:grid;place-items:center;font-size:10px;font-weight:600}
+.boxes span.on{border-color:var(--teal);background:#f2fcfc}
+.dim{position:absolute;inset:0;background:rgba(20,20,20,.55)}
+.sheet{position:relative;z-index:2;background:#fff;border-radius:12px 12px 0 0;margin-top:auto;padding:10px}
+.sheet .t{text-align:center;font-weight:600;font-size:10px;margin-bottom:6px;position:relative}
+.sheet .t:after{content:"×";position:absolute;right:0;top:-2px;font-size:12px;color:#444}
+.stepper{display:flex;align-items:center;gap:6px;background:#f5f7f8;border-radius:6px;padding:5px 6px;font-size:7.5px;color:#888;margin-bottom:6px}
+.stepper i{font-style:normal;width:11px;height:11px;border-radius:50%;display:inline-grid;place-items:center;font-size:6.5px;background:#ccc;color:#fff}
+.stepper .done i{background:#fff;border:1px solid var(--teal);color:var(--teal)}
+.stepper .cur i{background:var(--teal)}
+.stepper .ln{flex:1;height:1px;background:#ddd}
+.seg{display:flex;gap:5px;margin:4px 0}
+.seg span{flex:1;text-align:center;border-radius:5px;padding:6px 0;background:#f2f4f5;font-size:8.5px;position:relative}
+.seg span.on{background:#5ec9c9;color:#fff}
+.seg sup{position:absolute;right:-2px;top:-7px;background:#e5484d;color:#fff;font-size:6px;padding:1px 4px;border-radius:3px}
+.mini{font-size:7.5px;color:#888;line-height:1.35}
+.lnk{color:#3aa8a8;font-size:7.5px}
+.qr{width:62px;height:62px;margin:6px auto;background:
+  linear-gradient(90deg,#9fd6d6 50%,transparent 0) 0 0/8px 8px,
+  linear-gradient(#9fd6d6 50%,transparent 0) 0 0/12px 12px;border:4px solid #fff;outline:1px solid #e4eeee;opacity:.9}
+.keyrow{display:flex;gap:5px;align-items:center;margin:4px 0}
+.keyrow span{flex:1;background:#f4f6f7;border-radius:4px;padding:5px;font-size:7.5px;color:#666;letter-spacing:.05em}
+.keyrow b{background:#5ec9c9;color:#fff;border-radius:4px;padding:5px 7px;font-size:7.5px}
+.keyrow b.ring{box-shadow:0 0 0 2px var(--teal),0 0 0 4px #fff}
+.hlbox{outline:1.5px solid var(--err);outline-offset:1px;border-radius:3px}
+.field{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:6px 0;font-size:8px;color:#bbb}
+.field b{background:#5ec9c9;color:#fff;border-radius:4px;padding:3px 6px;font-size:7.5px}
+.cap{display:block;text-align:center;font-size:11.5px;color:var(--muted);margin-top:8px;font-family:'Poppins',system-ui,sans-serif}
+
+/* ---------- withdraw flow strip ---------- */
+.flow{display:flex;align-items:center;gap:6px;margin-top:16px;flex-wrap:wrap}
+.flow span{font-size:12.5px;font-weight:600;color:var(--navy);background:var(--mint);border-radius:999px;padding:6px 11px}
+.flow span.k2{background:var(--navy);color:var(--teal)}
+.flow i{font-style:normal;color:var(--teal-ink);font-weight:700}
+
+/* ---------- faq ---------- */
+.faq{display:grid;gap:10px;margin-top:16px}
+.faq details{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:15px 44px 15px 16px;font-weight:600;font-size:14.5px;color:var(--navy);position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open]{border-color:var(--teal)}
+.faq details[open] summary:after{transform:translateY(-30%) rotate(-135deg)}
+.faq .a{padding:0 16px 15px;color:var(--body);font-size:14px}
+.faq .a ul{margin:6px 0 0 18px;display:grid;gap:4px}
+.stuck{background:var(--navy);color:#fff;border-radius:20px;padding:20px;margin-top:22px;display:flex;gap:14px;align-items:flex-start}
+.stuck svg{flex:none;width:34px;height:34px}
+.stuck b{color:#fff;font-size:17px;display:block;margin-bottom:4px}
+.stuck p{color:#cfe0ea;font-size:14px}
+.alert{margin:20px 0 0;border:2px solid #f0b429;background:var(--warn-bg);border-radius:18px;padding:16px;scroll-margin-top:70px}
+.alert .hd{display:flex;gap:10px;align-items:flex-start}
+.alert .hd svg{flex:none;width:26px;height:26px}
+.alert b.t{display:block;font-size:16px;line-height:1.35;color:#4d3500}
+.alert p{font-size:14px;color:var(--warn-ink);margin-top:8px}
+.alert ol{margin:10px 0 0 18px;font-size:14px;color:var(--warn-ink);display:grid;gap:5px}
+.alert .why{font-size:12.5px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--warn-line)}
+.mini-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:#8a5a00;text-decoration:underline;text-underline-offset:3px}
+.safe{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--body);background:var(--mint);border-radius:12px;padding:12px 14px}
+.safe svg{flex:none;width:18px;height:18px;margin-top:2px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 40px}
+.top{position:fixed;right:14px;bottom:18px;z-index:30;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--teal);border:0;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,49,82,.3);opacity:0;pointer-events:none;transition:opacity .25s}
+.top.show{opacity:1;pointer-events:auto}
+@media (max-width:350px){
+  .hero h1{font-size:26px}
+  .illus .shield{width:78px;height:92px}
+  .illus .pill{font-size:13px;padding:9px 10px;letter-spacing:.12em}
+  .nav a{font-size:11px}
+  h2{font-size:22px}
+  .step{padding-left:40px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" data-section="hero">
+  <div class="wrap">
+    <span class="tag">NEW · ACCOUNT SECURITY</span>
+    <h1>A new lock on your <em>withdrawals</em></h1>
+    <p>Withdrawing now takes two quick steps: your Transaction PIN, then a one-time code. Here is why we added it, how to set it up, and how to reset it.</p>
+
+    <div class="illus" aria-hidden="true">
+      <div class="chips">
+        <div class="pill p1"><i>1</i><div><span class="lab">PIN</span><span>●●●●●●</span></div></div>
+        <div class="pill p2"><i>2</i><div><span class="lab">One-time code</span>471 935</div></div>
+      </div>
+      <svg class="dash" viewBox="0 0 26 70" fill="none"><path d="M0 14 C14 14 12 35 26 35 M0 56 C14 56 12 35 26 35" stroke="#00CCCC" stroke-width="2" stroke-dasharray="3 4"/></svg>
+      <svg class="shield" viewBox="0 0 96 112"><path d="M48 3 L90 18 V52 C90 80 72 99 48 109 C24 99 6 80 6 52 V18 Z" fill="#00CCCC"/><path d="M29 56 L43 70 L68 43" stroke="#003152" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#setup" data-cta="hero_setup_mfa">Set up MFA <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="#reset" data-cta="hero_reset_mfa">Reset MFA</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= STICKY NAV ================= -->
+<nav class="nav" aria-label="Page sections">
+  <div class="wrap">
+    <a href="#why" data-nav="why">Why</a>
+    <a href="#setup" data-nav="setup">Set up</a>
+    <a href="#withdraw" data-nav="withdraw">Withdraw</a>
+    <a href="#reset" data-nav="reset">Reset</a>
+    <a href="#help" data-nav="help">Help</a>
+  </div>
+</nav>
+
+<main>
+<!-- ================= EMAIL ACCESS ALERT ================= -->
+<div class="wrap">
+  <div class="alert" id="email-access" data-section="email_access">
+    <div class="hd">
+      <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="12" fill="#f0b429"/><path d="M13 7v8M13 18.5v.5" stroke="#4d3500" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <b class="t">Can no longer open the email on your Tbay account?</b>
+    </div>
+    <p>The new withdrawal check sends codes to that email, and you also need it to set up or reset MFA. If you have lost access to it, <b>contact Tbay Support before your next withdrawal</b> so we can move your account to an email you can open.</p>
+    <ol>
+      <li>Open Tbay and contact Support from the app.</li>
+      <li>Say: <b>“I have lost access to my email and need to change it.”</b></li>
+      <li>Support will check that the account is yours, then help you change to your new email.</li>
+    </ol>
+    <p class="why">Support will never ask for your PIN, MFA code or email codes. Do not share them with anyone.</p>
+  </div>
+</div>
+
+<!-- ================= WHY ================= -->
+<section id="why" data-section="why">
+  <div class="wrap">
+    <span class="eyebrow">Why we added it</span>
+    <h2>A PIN on its own is no longer the only gate</h2>
+    <p class="lead">Your Tbay account holds points you can withdraw to your bank. We have added a second check so that even if someone gets hold of your PIN, they still need a one-time code that only you can receive.</p>
+
+    <div class="two">
+      <div class="factor"><span class="num">1</span><div><b>Your PIN</b><p>Your 6-digit Transaction PIN, or your fingerprint / Face ID if you have turned it on.</p></div></div>
+      <div class="plus">+</div>
+      <div class="factor"><span class="num">2</span><div><b>A one-time code</b><p>A code from your authenticator app (MFA), or one sent to your email. Each code works only once.</p></div></div>
+    </div>
+
+    <h3>Where you will see it</h3>
+    <div class="tags">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7 7 7-7"/></svg>Withdrawals</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Changing your email</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Paying bills with Points</span>
+    </div>
+
+    <h3>Which code should I choose?</h3>
+    <div class="choose">
+      <div class="opt rec">
+        <b>MFA code</b><span class="badge">RECOMMENDED</span>
+        <p>Made by an authenticator app on your phone, such as Google Authenticator or Microsoft Authenticator.</p>
+        <ul><li>Set it up once, then it is quick every time</li><li>Works even when your email is slow</li></ul>
+      </div>
+      <div class="opt">
+        <b>Email code</b>
+        <p>Sent to the email address on your Tbay account.</p>
+        <ul><li>Nothing to set up</li><li>Handy backup if you lose your phone</li></ul>
+        <p class="note-sm" style="margin-top:8px">Only works if you can still open that email. <a class="mini-link" style="margin:0" href="#email-access" data-cta="email_access_from_choose">Lost access?</a></p>
+      </div>
+    </div>
+    <p class="note-sm">You can pick either one each time you withdraw.</p>
+  </div>
+</section>
+
+<!-- ================= SET UP ================= -->
+<section id="setup" class="tint" data-section="setup">
+  <div class="wrap">
+    <span class="eyebrow">Set up</span>
+    <h2>Set up MFA in 5 steps</h2>
+    <p class="lead">Do this once. It takes about 2 minutes. Before you start, have:</p>
+    <div class="prep"><span>Your phone</span><span>Access to your Tbay email</span></div>
+    <a class="mini-link" href="#email-access" data-cta="email_access_from_setup">Cannot open your Tbay email? Contact Support first →</a>
+
+    <ol class="steps">
+      <li class="step" data-step="setup_1">
+        <span class="num">1</span>
+        <h4>Get an authenticator app</h4>
+        <p>Install <b>Google Authenticator</b> or <b>Microsoft Authenticator</b> from your app store. Both are free.</p>
+      </li>
+
+      <li class="step" data-step="setup_2">
+        <span class="num">2</span>
+        <h4>Open MFA Binding</h4>
+        <p>In Tbay, go to Security, tap MFA Binding, then tap Bind MFA.</p>
+        <div class="path"><span>Security</span><i>›</i><span>MFA Binding</span><i>›</i><span>Bind MFA</span></div>
+        <div class="shots">
+          <div class="phone">
+            <div class="ph-top"><s>‹</s>Security<s>&nbsp;</s></div>
+            <div class="ph-body">
+              <div class="row">Transaction Pin <em>Change Pin ›</em></div>
+              <div class="row hl">MFA Binding <em>Not bound ›</em></div>
+              <div class="row">Login Password <em>Change ›</em></div>
+              <div class="row">Email <em>Edit ›</em></div>
+              <div class="row">Biometric Authentication <span class="toggle"></span></div>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="ph-top"><s>‹</s>Bind MFA<s>↻</s></div>
+            <div class="ph-body">
+              <div class="status"><div class="ic" style="background:var(--err)">✕</div><small>MFA status</small><b>Not bound</b></div>
+              <div class="info"><b>What is MFA?</b>Use an authenticator app to generate a one-time security code.</div>
+              <div class="pbtn ring" style="margin-top:14px">Bind MFA</div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step" data-step="setup_3">
+        <span class="num">3</span>
+        <h4>Confirm it is you</h4>
+        <p>Tbay sends a verification code to your email. Enter it and tap <span class="k">Confirm</span>. Not there yet? Wait for the countdown, then tap <span class="k">Resend</span>.</p>
+        <div class="shots single">
+          <div class="phone" style="min-height:220px">
+            <div class="dim"></div>
+            <div class="ph-top" style="position:relative;color:#ccc"><s style="color:#ccc">‹</s>Bind MFA<s style="color:#ccc">↻</s></div>
+            <div class="sheet" style="border-radius:10px;margin:18px 10px auto">
+              <div class="t">Enter Verification Code</div>
+              <div class="mini" style="text-align:center">Verification code sent to e****@mail.com</div>
+              <div class="boxes"><span class="on"></span><span></span><span></span><span></span></div>
+              <div class="mini" style="text-align:center;color:#5ec9c9">Resend Code 00:58</div>
+              <div class="pbtn" style="margin-top:6px">Confirm</div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step" data-step="setup_4">
+        <span class="num">4</span>
+        <h4>Link your authenticator</h4>
+        <p>In your authenticator app, add a new account and scan the QR code on the screen. Then type the 6-digit code your authenticator app is showing <b>right now</b> into the boxes, and tap <span class="k">Bind MFA</span>.</p>
+        <div class="shots single">
+          <div class="phone">
+            <div class="ph-top"><s>‹</s>Bind MFA<s>↻</s></div>
+            <div class="ph-body">
+              <b style="font-size:9px">Step 1: Bind your authenticator</b>
+              <div class="mini">Scan the QR code or enter the secret key in your authenticator app</div>
+              <div class="qr"></div>
+              <div class="keyrow"><span>XXXX XXXX XXXX XXXX</span><b class="ring">Copy</b></div>
+              <b style="font-size:9px;margin-top:6px">Step 2: Enter authenticator code</b>
+              <div class="boxes"><span>7</span><span>4</span><span>9</span><span>3</span><span>5</span><span>8</span></div>
+              <div class="pbtn" style="margin-top:6px">Bind MFA</div>
+            </div>
+          </div>
+        </div>
+        <div class="callout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#007f86" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>
+          <div><b>Only have one phone?</b> You cannot scan a QR code on the same screen you are looking at. Tap <span class="k">Copy</span> under it to copy the secret key, then choose <b>“Enter a setup key”</b> in your authenticator app and paste it in.<br><br>On some phones this screen cannot be screenshotted. That is on purpose, to keep your account safe.</div>
+        </div>
+      </li>
+
+      <li class="step" data-step="setup_5">
+        <span class="num">5</span>
+        <h4>Check it worked</h4>
+        <p>MFA status should now say <b>Bound</b>. Keep your authenticator app. You will use it each time you choose MFA code.</p>
+        <div class="shots single">
+          <div class="phone">
+            <div class="ph-top"><s>‹</s>Bind MFA<s>↻</s></div>
+            <div class="ph-body">
+              <div class="status"><div class="ic" style="background:var(--ok)">✓</div><small>MFA status</small><b>Bound</b></div>
+              <div class="info"><b>What is MFA?</b>Use an authenticator app to generate a one-time security code.</div>
+              <div class="pbtn out" style="margin-top:14px">Rebind MFA</div>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= WITHDRAW ================= -->
+<section id="withdraw" data-section="withdraw">
+  <div class="wrap">
+    <span class="eyebrow">Using it</span>
+    <h2>How to withdraw now</h2>
+    <p class="lead">Start your withdrawal as usual: enter the amount and confirm your bank details. Then Tbay asks you to verify it is you.</p>
+    <div class="flow"><span>Amount</span><i>→</i><span class="k2">1 · PIN</span><i>→</i><span class="k2">2 · Code</span><i>→</i><span>Done</span></div>
+
+    <ol class="steps">
+      <li class="step" data-step="withdraw_1">
+        <span class="num">1</span>
+        <h4>Enter your Transaction PIN</h4>
+        <p>The check starts on its own once you have typed all 6 digits. Prefer fingerprint or Face ID? Tap <span class="k">Use biometrics</span>, if you have turned it on. If the PIN is wrong, the app shows how many tries you have left.</p>
+        <div class="shots single">
+          <div class="phone" style="min-height:230px">
+            <div class="dim"></div>
+            <div class="ph-top" style="position:relative;color:#ccc"><s style="color:#ccc">‹</s>Sell Points<s>&nbsp;</s></div>
+            <div class="sheet">
+              <div class="t">Transaction verification</div>
+              <div class="stepper"><span class="cur"><i>1</i> Transaction PIN</span><span class="ln"></span><span><i>2</i> Verification code</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:9px">Verify your PIN</b><span class="lnk hlbox">Use biometrics ›</span></div>
+              <div class="mini">Enter your 6-digit transaction PIN. It is verified automatically once all 6 digits are entered.</div>
+              <div class="boxes"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="pbtn" style="margin-top:4px">Verify PIN &amp; continue</div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step" data-step="withdraw_2">
+        <span class="num">2</span>
+        <h4>Choose and enter your code</h4>
+        <p>Pick <b>MFA code</b> (recommended) or <b>Email code</b>, type the code, then tap <span class="k">Confirm withdrawal</span>.</p>
+        <div class="shots single">
+          <div class="phone" style="min-height:260px">
+            <div class="dim"></div>
+            <div class="ph-top" style="position:relative;color:#ccc"><s style="color:#ccc">‹</s>Sell Points<s>&nbsp;</s></div>
+            <div class="sheet">
+              <div class="t">Transaction verification</div>
+              <div class="stepper"><span class="done"><i>✓</i> Transaction PIN</span><span class="ln"></span><span class="cur"><i>2</i> Verification code</span></div>
+              <b style="font-size:9px">Verify your identity</b>
+              <div class="mini" style="margin-top:4px">Verification method</div>
+              <div class="seg"><span>Email code</span><span class="on">MFA code<sup>Recommend</sup></span></div>
+              <div class="boxes"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <span class="lnk">Reset MFA</span>
+              <div class="pbtn" style="margin-top:6px;opacity:.55">Confirm withdrawal</div>
+            </div>
+          </div>
+        </div>
+        <div class="callout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#007f86" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>
+          <div><b>No MFA yet?</b> Choose Email code, or tap <span class="k">Bind MFA</span> to set it up.<br><b>Lost your authenticator?</b> Tap <span class="k">Reset MFA</span> on this screen.</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= RESET ================= -->
+<section id="reset" class="tint" data-section="reset">
+  <div class="wrap">
+    <span class="eyebrow">Reset</span>
+    <h2>New phone, or lost your authenticator?</h2>
+    <p class="lead">Reset MFA to link a new authenticator. You will need access to the email on your Tbay account.</p>
+    <a class="mini-link" href="#email-access" data-cta="email_access_from_reset">Lost access to that email? Contact Support first →</a>
+
+    <div class="callout warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8a6200" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5" stroke-linecap="round"/></svg>
+      <div><b>Before you reset, know this</b>
+        <ul>
+          <li>Your old authenticator stops working straight away.</li>
+          <li>Fingerprint / Face ID is switched off. Turn it back on in Security afterwards.</li>
+          <li>If you stop before finishing, MFA shows <b>Pending binding</b>. Until you finish, choose Email code when you withdraw.</li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li class="step" data-step="reset_1">
+        <span class="num">1</span>
+        <h4>Tap Rebind MFA</h4>
+        <p>Go to Security, tap MFA Binding, then <span class="k">Rebind MFA</span>. During a withdrawal you can also tap <span class="k">Reset MFA</span> on the verification screen.</p>
+        <div class="path"><span>Security</span><i>›</i><span>MFA Binding</span><i>›</i><span>Rebind MFA</span></div>
+      </li>
+
+      <li class="step" data-step="reset_2">
+        <span class="num">2</span>
+        <h4>Verify your email</h4>
+        <p>Tap <span class="k">Get Code</span>, enter the code sent to your email, then tap <span class="k">Continue</span>.</p>
+        <div class="shots">
+          <div class="phone">
+            <div class="ph-top"><s>‹</s>Bind MFA<s>↻</s></div>
+            <div class="ph-body">
+              <div class="status"><div class="ic" style="background:var(--ok)">✓</div><small>MFA status</small><b>Bound</b></div>
+              <div class="info"><b>What is MFA?</b>Use an authenticator app to generate a one-time security code.</div>
+              <div class="pbtn out ring" style="margin-top:14px">Rebind MFA</div>
+            </div>
+          </div>
+          <div class="phone" style="min-height:200px">
+            <div class="dim"></div>
+            <div class="ph-top" style="position:relative;color:#ccc"><s style="color:#ccc">‹</s>Bind MFA<s style="color:#ccc">↻</s></div>
+            <div class="sheet">
+              <div class="t">Reset MFA</div>
+              <b style="font-size:9px">Verify your email</b>
+              <div class="mini">Enter the email code to reset your MFA and get a new secret.</div>
+              <div class="field">verification code <b>Get Code</b></div>
+              <div class="pbtn" style="margin-top:8px">Continue</div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step" data-step="reset_3">
+        <span class="num">3</span>
+        <h4>Scan the new QR code</h4>
+        <p>Add the <b>new</b> QR code, or the new secret key, to your authenticator app. Do not reuse the old entry. Then type the 6-digit code it shows and tap <span class="k">Bind MFA</span>.</p>
+        <p class="note-sm">Tip: delete the old Tbay entry from your authenticator app so you do not mix them up.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= HELP ================= -->
+<section id="help" data-section="help">
+  <div class="wrap">
+    <span class="eyebrow">Help</span>
+    <h2>Quick fixes</h2>
+    <div class="faq">
+      <details data-faq="lost_email_access">
+        <summary>I can no longer open the email on my Tbay account</summary>
+        <div class="a">Contact Tbay Support from the app and say you have lost access to your email. After checking the account is yours, Support will help you change it to an email you can open. Do this before your next withdrawal, because the email code and MFA set-up and reset all need that email. Never share your PIN or codes with anyone, including Support.</div>
+      </details>
+      <details data-faq="no_email_code">
+        <summary>I did not get my email code</summary>
+        <div class="a"><ul>
+          <li>Check your Spam, Junk or Promotions folder.</li>
+          <li>Make sure you are checking the email on your Tbay account (Security › Email).</li>
+          <li>Wait for the countdown to end, then tap Resend. Only the newest code works.</li>
+          <li>Already set up MFA? Choose MFA code instead.</li>
+          <li>Cannot open that email at all? Contact Tbay Support to change it (see the first question).</li>
+        </ul></div>
+      </details>
+      <details data-faq="code_wrong_expired">
+        <summary>The app says my code is wrong or expired</summary>
+        <div class="a"><ul>
+          <li>MFA codes change every 30 seconds. Type the one showing now. If it is about to change, wait for the next one.</li>
+          <li>Set your phone's date and time to automatic. Authenticator codes depend on the correct time.</li>
+          <li>Reset MFA recently? Use the new Tbay entry in your authenticator app, not the old one.</li>
+          <li>For email codes, use the newest email only.</li>
+        </ul></div>
+      </details>
+      <details data-faq="pin_too_easy">
+        <summary>It says my new PIN is too easy to guess</summary>
+        <div class="a">Avoid PINs that are easy to guess, like repeated digits (111111), number runs (123456) or your birthday. Choose 6 digits with no pattern that only you know.</div>
+      </details>
+      <details data-faq="biometrics_stopped">
+        <summary>My fingerprint or Face ID stopped working</summary>
+        <div class="a">Resetting MFA switches biometrics off for your safety. Go to Security and turn Biometric Authentication back on. It can also stop if you changed the fingerprints or face saved on your phone. Until then, use your Transaction PIN.</div>
+      </details>
+      <details data-faq="old_qr_after_reset">
+        <summary>Can I use my old QR code after a reset?</summary>
+        <div class="a">No. A reset makes the old QR code and secret key stop working. Add the new QR code or key to your authenticator app, and delete the old Tbay entry.</div>
+      </details>
+      <details data-faq="share_code">
+        <summary>Can I share my code with someone who is helping me?</summary>
+        <div class="a"><b>Never.</b> Do not share your PIN, MFA code, email code or secret key with anyone, including people who say they are from Tbay. Tbay Support will never ask for them. Anyone who asks is trying to take your money.</div>
+      </details>
+    </div>
+
+    <div class="stuck">
+      <svg viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="16" fill="#00CCCC"/><path d="M10 18v-2a7 7 0 0 1 14 0v2" stroke="#003152" stroke-width="2.2" stroke-linecap="round"/><rect x="8" y="17" width="4.5" height="7" rx="2" fill="#003152"/><rect x="21.5" y="17" width="4.5" height="7" rx="2" fill="#003152"/></svg>
+      <div><b>Still stuck?</b><p>Contact Tbay Support from the app and we will help you get set up.</p></div>
+    </div>
+    <div class="safe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#007f86" stroke-width="2" stroke-linejoin="round"><path d="M12 2 20 5v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>
+      <span>Tbay staff will never ask for your PIN or codes, even in Support chat.</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Tbay · Account security</footer>
+<button class="top" id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  function track(name, params){
+    try{ gtag('event', name, Object.assign({ campaign_page: CAMPAIGN_PAGE }, params || {})); }catch(e){}
+  }
+
+  // CTA clicks (hero buttons)
+  document.querySelectorAll('[data-cta]').forEach(function(el){
+    el.addEventListener('click', function(){ track('cta_click', { cta_id: el.dataset.cta }); });
+  });
+
+  // Sticky nav clicks
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    el.addEventListener('click', function(){ track('nav_click', { nav_target: el.dataset.nav }); });
+  });
+
+  // FAQ opens (only when opened, once per question per page view)
+  var faqSeen = {};
+  document.querySelectorAll('[data-faq]').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open){
+        track('faq_open', { faq_id: d.dataset.faq, first_open: !faqSeen[d.dataset.faq] });
+        faqSeen[d.dataset.faq] = true;
+      }
+    });
+  });
+
+  // Back to top
+  var topBtn = document.getElementById('toTop');
+  topBtn.addEventListener('click', function(){
+    track('back_to_top');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  if ('IntersectionObserver' in window){
+    // Section views (once each)
+    var seenSec = {};
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var id = en.target.dataset.section;
+        if (en.isIntersecting && !seenSec[id]){ seenSec[id] = true; track('section_view', { section_id: id }); }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' }); // fires when the section reaches mid-screen (works for tall sections too)
+    document.querySelectorAll('[data-section]').forEach(function(s){ secObs.observe(s); });
+
+    // Step views (once each) – shows where people drop off in set up / reset
+    var seenStep = {};
+    var stepObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var id = en.target.dataset.step;
+        if (en.isIntersecting && !seenStep[id]){ seenStep[id] = true; track('step_view', { step_id: id }); }
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-step]').forEach(function(s){ stepObs.observe(s); });
+
+    // Highlight active nav chip
+    var links = {};
+    document.querySelectorAll('[data-nav]').forEach(function(a){ links[a.dataset.nav] = a; });
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          Object.keys(links).forEach(function(k){ links[k].classList.toggle('on', k === en.target.id); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['why','setup','withdraw','reset','help'].forEach(function(id){ navObs.observe(document.getElementById(id)); });
+  }
+
+  // Scroll depth 25/50/75/100 + back-to-top visibility
+  var marks = [25,50,75,100], hit = {};
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? Math.round((h.scrollTop || document.body.scrollTop) / max * 100) : 100;
+    marks.forEach(function(m){ if (pct >= m && !hit[m]){ hit[m] = true; track('scroll_depth', { percent: m }); } });
+    topBtn.classList.toggle('show', (h.scrollTop || document.body.scrollTop) > 700);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+</body>
+</html>

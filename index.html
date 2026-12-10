@@ -206,6 +206,9 @@ section.tint .k{background:#fff}
 .alert p{font-size:14px;color:var(--warn-ink);margin-top:8px}
 .alert ol{margin:10px 0 0 18px;font-size:14px;color:var(--warn-ink);display:grid;gap:5px}
 .alert .why{font-size:12.5px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--warn-line)}
+.alert .eta{display:flex;gap:8px;align-items:center;margin-top:10px;background:#fff;border:1px solid var(--warn-line);border-radius:10px;padding:9px 11px;font-size:13.5px;color:var(--warn-ink)}
+.alert .eta svg{flex:none;width:18px;height:18px}
+.alert .eta b{color:#4d3500}
 .mini-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:#8a5a00;text-decoration:underline;text-underline-offset:3px}
 .safe{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--body);background:var(--mint);border-radius:12px;padding:12px 14px}
 .safe svg{flex:none;width:18px;height:18px;margin-top:2px}
@@ -267,10 +270,11 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 40px}
       <b class="t">Can no longer open the email on your Tbay account?</b>
     </div>
     <p>The new withdrawal check sends codes to that email, and you also need it to set up or reset MFA. If you have lost access to it, <b>contact Tbay Support before your next withdrawal</b> so we can move your account to an email you can open.</p>
+    <div class="eta"><svg viewBox="0 0 24 24" fill="none" stroke="#4d3500" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg><span>Changing your email takes <b>24–48 hours</b>. Please contact us early, not when you need to withdraw.</span></div>
     <ol>
       <li>Open Tbay and contact Support from the app.</li>
       <li>Say: <b>“I have lost access to my email and need to change it.”</b></li>
-      <li>Support will check that the account is yours, then help you change to your new email.</li>
+      <li>Support will check that the account is yours, then change it to your new email within 24–48 hours.</li>
     </ol>
     <p class="why">Support will never ask for your PIN, MFA code or email codes. Do not share them with anyone.</p>
   </div>
@@ -321,7 +325,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 40px}
     <h2>Set up MFA in 5 steps</h2>
     <p class="lead">Do this once. It takes about 2 minutes. Before you start, have:</p>
     <div class="prep"><span>Your phone</span><span>Access to your Tbay email</span></div>
-    <a class="mini-link" href="#email-access" data-cta="email_access_from_setup">Cannot open your Tbay email? Contact Support first →</a>
+    <a class="mini-link" href="#email-access" data-cta="email_access_from_setup">Cannot open your Tbay email? Contact Support first (takes 24–48 hrs) →</a>
 
     <ol class="steps">
       <li class="step" data-step="setup_1">
@@ -483,7 +487,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 40px}
     <span class="eyebrow">Reset</span>
     <h2>New phone, or lost your authenticator?</h2>
     <p class="lead">Reset MFA to link a new authenticator. You will need access to the email on your Tbay account.</p>
-    <a class="mini-link" href="#email-access" data-cta="email_access_from_reset">Lost access to that email? Contact Support first →</a>
+    <a class="mini-link" href="#email-access" data-cta="email_access_from_reset">Lost access to that email? Contact Support first (takes 24–48 hrs) →</a>
 
     <div class="callout warn">
       <svg viewBox="0 0 24 24" fill="none" stroke="#8a6200" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5" stroke-linecap="round"/></svg>
@@ -549,7 +553,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 40px}
     <div class="faq">
       <details data-faq="lost_email_access">
         <summary>I can no longer open the email on my Tbay account</summary>
-        <div class="a">Contact Tbay Support from the app and say you have lost access to your email. After checking the account is yours, Support will help you change it to an email you can open. Do this before your next withdrawal, because the email code and MFA set-up and reset all need that email. Never share your PIN or codes with anyone, including Support.</div>
+        <div class="a">Contact Tbay Support from the app and say you have lost access to your email. After checking the account is yours, Support will help you change it to an email you can open. This takes 24–48 hours, so do it well before your next withdrawal, because the email code and MFA set-up and reset all need that email. Never share your PIN or codes with anyone, including Support.</div>
       </details>
       <details data-faq="no_email_code">
         <summary>I did not get my email code</summary>
